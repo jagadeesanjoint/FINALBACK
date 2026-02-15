@@ -18,7 +18,7 @@ import com.fidelity.mts.service.AccountService;
 
 @RestController
 @RequestMapping("/api/v1/accounts")
-@CrossOrigin(origins = "http://localhost:4200")
+
 public class AccountController {
 	@Autowired
 	AccountService service;

@@ -51,10 +51,10 @@ public class TransactionServiceImpl implements TransactionService {
         if (fromAccount.getStatus() != AccountStatus.ACTIVE || toAccount.getStatus() != AccountStatus.ACTIVE) {
             throw new AccountNotActiveException();
         }
-        
-        if (fromAccount.getBalance().compareTo(request.getAmount()) < 0) { 
-        	throw new InsufficientBalanceException(); 
-        	}
+
+        if (fromAccount.getBalance().compareTo(request.getAmount()) < 0) {
+            throw new InsufficientBalanceException();
+        }
 
         // Idempotency check
         if (transactionLogRepository.existsByIdempotencyKey(request.getIdempotencyKey())) {
